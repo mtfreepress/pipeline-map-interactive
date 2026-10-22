@@ -309,7 +309,7 @@ test('nearby profiles have separate large choices and work with touch and keyboa
   await expect(page.getByRole('dialog')).toBeHidden();
   await group.tap();
   await page.locator('.profile-choice[data-profile-id="fladager"]').tap();
-  await expect(page.locator('#person-name')).toHaveText('Tammi and Curtis Fladager');
+  await expect(page.locator('#person-name')).toHaveText('Tammi Fladager');
   for (const id of ['kleeman', 'fladager']) {
     await selectProfile(page, id);
     await expect(page.locator('#person-name')).toHaveText(people.find(person => person.id === id).name);

@@ -2,8 +2,7 @@
 export const profiles = [
   {
     "id": "daniels-county",
-    "name": "Daniels County",
-    "location": "Daniels County, MT"
+    "name": "Daniels County"
   },
   {
     "id": "valley-county-commission",
@@ -27,7 +26,7 @@ export const profiles = [
   },
   {
     "id": "carter-county-commission",
-    "name": "Carter County Commission",
+    "name": "Carter County",
     "location": "Ekalaka, MT"
   },
   {
@@ -42,7 +41,7 @@ export const profiles = [
   },
   {
     "id": "fladager",
-    "name": "Tammi and Curtis Fladager",
+    "name": "Tammi Fladager",
     "location": "Peerless, MT"
   }
 ];
