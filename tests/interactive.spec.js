@@ -51,6 +51,20 @@ async function openMap(page) {
   await expect(page.locator('.mapboxgl-canvas')).toHaveCount(1);
 }
 
+for (const width of [1200, 390]) {
+  test(`zoom out stops at the opening view at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openMap(page);
+    const openingZoom = await page.evaluate(() => window.__testMap.getZoom());
+    expect(await page.evaluate(() => window.__testMap.getMinZoom())).toBeCloseTo(openingZoom, 5);
+    await expect(page.locator('.mapboxgl-ctrl-zoom-out')).toBeDisabled();
+    await page.evaluate(() => window.__testMap.jumpTo({ zoom: window.__testMap.getZoom() + 2 }));
+    expect(await page.evaluate(() => window.__testMap.getZoom())).toBeGreaterThan(openingZoom);
+    await page.evaluate(() => window.__testMap.jumpTo({ zoom: 0 }));
+    expect(await page.evaluate(() => window.__testMap.getZoom())).toBeCloseTo(openingZoom, 5);
+  });
+}
+
 async function selectProfile(page, id) {
   if (await page.locator('#viewer').isVisible()) await page.getByRole('button', { name: 'Close person details' }).click();
   const direct = page.locator(`.map-buttons [data-profile-id="${id}"]`);

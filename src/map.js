@@ -177,6 +177,8 @@ export function createRouteMap({ token, pipeline, locations, reservation, counti
     attributionControl: true,
     renderWorldCopies: false,
   });
+  // The fitted opening view is the furthest readers can zoom out.
+  map.setMinZoom(map.getZoom());
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
   map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
